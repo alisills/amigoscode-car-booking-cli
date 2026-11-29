@@ -21,6 +21,9 @@ TODO:
 
 package com.ali;
 
+import com.ali.booking.CarBooking;
+import com.ali.booking.CarBookingDao;
+import com.ali.booking.CarBookingService;
 import com.ali.car.Car;
 import com.ali.car.CarDao;
 import com.ali.car.CarService;
@@ -36,6 +39,8 @@ public class Main {
         CarService carService = new CarService(carDao);
         UserDao userDao = new UserDao();
         UserService userService = new UserService();
+        CarBookingDao carBookingDao = new CarBookingDao(1);
+        CarBookingService carBookingService = new CarBookingService(carBookingDao);
         
         // Workflow through CarService
         String fetchBrands = carDao.getBrand();

@@ -1,5 +1,7 @@
 package com.ali.booking;
 
+import java.util.UUID;
+
 enum BookingStatus {
     ACTIVE,
     CANCELLED,
@@ -30,5 +32,18 @@ public class CarBookingDao {
 
     public CarBooking[] getCarBookings() {
         return carBooking;
+    }
+
+    public boolean deleteBooking (UUID id) {
+        for (int i = 0; i < carBooking.length; i++) {
+            if (carBooking[i] == null) {
+                continue;
+            }
+            if (carBooking[i].getId().equals(id)) {
+                carBooking[i] = null;
+                return true;
+            }
+        }
+        return false;
     }
 }
