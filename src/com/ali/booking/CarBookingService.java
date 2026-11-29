@@ -1,4 +1,92 @@
 package com.ali.booking;
 
+import com.ali.car.Car;
+import com.ali.car.CarDao;
+import com.ali.user.User;
+import com.ali.user.UserDao;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.UUID;
+
 public class CarBookingService {
+    private final CarBookingDao carBookingDao;
+    CarDao carDao = new CarDao();
+    UserDao userDao = new UserDao();
+    
+    public CarBookingService(CarBookingDao carBookingDao) {
+        this.carBookingDao = carBookingDao;
+    }
+
+    public CarBooking bookCar(UUID userId, UUID carId, LocalDate startDate, LocalDate endDate) {
+        // 1. Look up the user by userID
+        //  - if not found, throw an exception or print an error
+        User matchingUser = null;
+        if (userId == null) {
+            throw new IllegalArgumentException("User does not exist");
+        }
+        for (User user : userDao.getUsers()) {
+            if (userId.equals(user.getUUID())) {
+                matchingUser = user;
+                break;
+            }
+        }
+        if (matchingUser == null) {
+            throw new IllegalArgumentException("Sorry. There is no match for that ID");
+        }
+
+        // 2. Look up the car by carId
+        //  - if not found, throw an exception or print an error
+        Car matchingCar = null;
+        for (Car car : carDao.getLot()) {
+            if (carId.equals(car.getId())) {
+                matchingCar = car;
+                break;
+            }
+        }
+        if (matchingCar == null) {
+            IO.println("Car is not available");
+        }
+        
+        // 3. Validate the dates:
+        //  - startDate must not be in the past
+        //  - endDate must be after startDate
+        //  - if invalid, throw IllegalArgumentException or print an error
+        if (startDate.isBefore(LocalDate.now()) || !endDate.isAfter(startDate)) {
+            throw new IllegalArgumentException("Invalid date");
+        }
+        
+        // 4. Get all current bookings
+        CarBooking[] allCurrentBookings = carBookingDao.getCarBookings();
+        
+        // 5. Check whether an active booking already holds this car
+        //  - if it does, reject: the car is not available
+        for (CarBooking carBooking : allCurrentBookings) {
+            if (carBooking == null) {
+                continue;
+            }
+            var bookedCar = carBooking.getCar();
+            var  sameCar = bookedCar.getId().equals(carId);
+            boolean isActive = carBooking.getStatus() == BookingStatus.ACTIVE;
+            
+            if (sameCar && isActive) {
+                throw new IllegalArgumentException("The requested car is already booked");
+            }
+           
+        }
+        // 6. Count the days with ChronoUnit.DAYS.between(startDate, endDate)
+        long rentalDays = ChronoUnit.DAYS.between(startDate, endDate);
+        // 7. Calculate the price: car.getRentalPricePerDay() x numberOfDays
+        BigDecimal calculatedPrice = matchingCar.getRentalPricePerDay().multiply(BigDecimal.valueOf(rentalDays));
+        // 8. Build a carBooking with a UUID, user, car, dates, price,
+        LocalDateTime now = LocalDateTime.now();
+        CarBooking carBooking = new CarBooking(UUID.randomUUID(),matchingUser, matchingCar,startDate,endDate,calculatedPrice, 
+                BookingStatus.ACTIVE, now);
+        // 9. Save the booking through the DAO
+        carBookingDao.save(carBooking);
+        // 10. Return the saved
+
+        return carBooking;
+    }
 }

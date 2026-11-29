@@ -11,12 +11,63 @@ TODO:
         A car becomes available again only when its booking is deleted.
  */
 
+/* # DEFINITION OF DONE
+* All eight menu options work end to end
+* Booking an already booked car is rejected with a clear message
+* Deleting a booking makes the car available again
+* Price equals rental price per day multiplied by the number of days
+* The CLI loops until option 8 is selected
+* */
 
 package com.ali;
 
+import com.ali.car.Car;
+import com.ali.car.CarDao;
+import com.ali.car.CarService;
+import com.ali.user.User;
+import com.ali.user.UserDao;
+import com.ali.user.UserService;
+import java.util.Scanner;
+
 public class Main {
-    void main(String[] args) {
-        IO.println("Car Booking CLI");
+    static void main(String[] args) {
+        // Dependencies
+        CarDao carDao = new CarDao();
+        CarService carService = new CarService(carDao);
+        UserDao userDao = new UserDao();
+        UserService userService = new UserService();
+        
+        // Workflow through CarService
+        String fetchBrands = carDao.getBrand();
+        
+        try {
+            Scanner scanner = new Scanner(System.in);
+            IO.println("What brand of car would you like? " + fetchBrands);
+            String inputBrand = scanner.nextLine();
+            IO.println(inputBrand);
+
+            scanner.close();
+        } catch (Exception e) {
+            IO.println("That car was not found " + e.getMessage());
+        }
+
+        // 1 - Book Car
+        // 2 - Delete Booking
+        // 3 - View All User Booked Cars
+        // 4 - View All Bookings
+        // 5 - View Available Cars
+        for (Car car : carDao.getLot()) {
+            IO.println(car);
+        }
+        // 6 - View Available Electric Cars
+        for (Car car : carDao.getLot()) {
+            IO.println(car.isElectric());
+        }
+        // 7 - View All Users
+        for (User users : userDao.getUsers())
+        IO.println(users);
+        // 8 - Exit
+        
     }
 }
 
