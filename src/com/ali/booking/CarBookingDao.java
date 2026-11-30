@@ -1,26 +1,22 @@
 package com.ali.booking;
 
+import java.util.Arrays;
 import java.util.UUID;
 
 // Data Access Object
 public class CarBookingDao {
-    private final CarBooking[] carBooking;
-    public CarBookingDao(int capacity) {
-        carBooking = new CarBooking[capacity]; 
+    private CarBooking[] carBooking;
+    public CarBookingDao() {
+        carBooking = new CarBooking[0]; 
     }
     
     // Check to see if there is empty space
-    public void save(CarBooking singleBooking) {
+    public void saveBooking(CarBooking singleBooking) {
         if (singleBooking == null) {
             throw new IllegalArgumentException ("That is an invalid input");
         }
-        for (int i = 0; i < carBooking.length; i++) {
-            if (carBooking[i] == null) {
-               carBooking[i] = singleBooking;
-               return;
-            }
-        }
-        throw new RuntimeException("Sorry it is full");
+        carBooking = Arrays.copyOf(carBooking, carBooking.length + 1);
+        carBooking[carBooking.length - 1] = singleBooking;
     }
     
     public CarBooking findBookingById(UUID id) {
@@ -35,7 +31,7 @@ public class CarBookingDao {
         return null;
     }
 
-    public CarBooking[] getCarBookings() {
+    public CarBooking[] getBookings() {
         return carBooking.clone();
     }
 
@@ -45,7 +41,10 @@ public class CarBookingDao {
                 continue;
             }
             if (carBooking[i].getId().equals(id)) {
-                carBooking[i] = null;
+                CarBooking[] remainingBookings = new CarBooking[carBooking.length - 1];
+                System.arraycopy(carBooking, 0, remainingBookings, 0, i);
+                System.arraycopy(carBooking, i + 1, remainingBookings, i, carBooking.length - i - 1);
+                carBooking = remainingBookings;
                 return true;
             }
         }

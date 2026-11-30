@@ -18,7 +18,7 @@ public class CarBookingService {
     UserDao userDao = new UserDao();
 
     public CarBooking[] getBookings() {
-        return carBookingDao.getCarBookings();
+        return carBookingDao.getBookings();
     }
     
     public CarBooking[] getBookingsForUser(UUID id) {
@@ -36,6 +36,36 @@ public class CarBookingService {
         }
         return Arrays.copyOf(matchingBookings, matchCount); 
     }
+
+    public Car[] getAvailableCars() {
+        Car[] allCars = carDao.getCars();
+        Car[] availableCars = new Car[allCars.length];
+        int availableCount = 0;
+        for (Car car : allCars) {
+            if(car == null) {
+                continue;
+            }
+            if (isCarAvailable(car.getId())) {
+                availableCars[availableCount] = car;
+                availableCount++;
+            }
+        }
+        return Arrays.copyOf(availableCars, availableCount);
+    }
+    
+    public Car[] getAvailableElectricCars() {
+        Car[] allElectricCars = getAvailableCars();
+        Car[] electricCars = new Car[allElectricCars.length];
+        int electricCount = 0;
+        for (Car car : allElectricCars) {
+            if (car.isElectric()) {
+                electricCars[electricCount] = car;
+                electricCount++;  
+            }
+            
+        }
+        return Arrays.copyOf(electricCars, electricCount);
+    }
     
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
         Objects.requireNonNull(startDate, "Pick up date");
@@ -52,8 +82,8 @@ public class CarBookingService {
         if (carId == null) {
             return false;
         }
-        for (int i = 0; i < carBookingDao.getCarBookings().length; i++) {
-            CarBooking booking = carBookingDao.getCarBookings()[i];
+        for (int i = 0; i < carBookingDao.getBookings().length; i++) {
+            CarBooking booking = carBookingDao.getBookings()[i];
             if (booking == null) {
                 continue;
             }
@@ -98,7 +128,7 @@ public class CarBookingService {
         validateDates(startDate, endDate);
         
         // 4. Get all current bookings
-        CarBooking[] allCurrentBookings = carBookingDao.getCarBookings();
+        CarBooking[] allCurrentBookings = carBookingDao.getBookings();
         
         // 5. Check whether an active booking already holds this car
         //  - if it does, reject: the car is not available
@@ -114,7 +144,7 @@ public class CarBookingService {
         CarBooking carBooking = new CarBooking(UUID.randomUUID(),matchingUser, matchingCar,startDate,endDate,calculatedPrice, 
                 BookingStatus.ACTIVE, now);
         // 9. Save the booking through the DAO
-        carBookingDao.save(carBooking);
+        carBookingDao.saveBooking(carBooking);
         // 10. Return the saved
 
         return carBooking;

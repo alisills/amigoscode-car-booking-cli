@@ -20,7 +20,7 @@ public class Main {
         CarService carService = new CarService(carDao);
         UserDao userDao = new UserDao();
         UserService userService = new UserService(userDao);
-        CarBookingDao carBookingDao = new CarBookingDao(carDao.getCars().length);
+        CarBookingDao carBookingDao = new CarBookingDao();
         CarBookingService carBookingService = new CarBookingService(carBookingDao);
         
         
@@ -102,32 +102,30 @@ public class Main {
                         }
                         break;
                     case 4:
-                        for (CarBooking carBooking : carBookingService.getBookings()) {
-                            if (carBooking == null) {
-                                continue;
-                            }
+                       CarBooking[] allBookings = carBookingService.getBookings();
+                       if (allBookings.length == 0) {
+                        IO.println("No bookings.");
+                    }
+                        for (CarBooking carBooking : allBookings) {
                             IO.println(carBooking);
                         }
                         break;
                     case 5:
-                        for (Car car : carService.getCars()) {
-                            if (car == null) {
-                                continue;
-                            }
-                            if (carBookingService.isCarAvailable(car.getId())) {
-                                IO.println(car);  
-                            }
+                        Car[] allCars = carBookingService.getAvailableCars();
+                        if (allCars.length == 0) {
+                        IO.println("No cars available");
+                    }
+                        for (Car car : allCars) {
+                                IO.println(car);
                         }
                         break;
                     case 6:
-                        for (Car car : carService.getCars()) {
-                            if (car == null) {
-                                continue;
-                            }
-                            if(car.isElectric() && carBookingService.isCarAvailable(car.getId())) {
-                                IO.println(car); 
-                            }
-                            
+                        Car[] allElectricCars = carBookingService.getAvailableElectricCars();
+                        if (allElectricCars.length == 0) {
+                            IO.println("No Electric cars available");
+                        }
+                        for (Car car : allElectricCars) {
+                                IO.println(car);
                         }
                         break;
                     case 7:
