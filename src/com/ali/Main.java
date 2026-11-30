@@ -76,12 +76,8 @@ public class Main {
                         try {
                             String deleteBookingInput = IO.readln("What is the UUID for the booking that you would like to delete? ");
                             UUID parsedDeleteBooking = UUID.fromString(deleteBookingInput);
-                            boolean bookingDeleted = carBookingDao.deleteBooking(parsedDeleteBooking);
-                            if (bookingDeleted) {
-                                IO.println("Booking deleted");
-                            } else {
-                                IO.println("That ID doesn't match a current booking");
-                            }
+                            carBookingService.deleteBooking(parsedDeleteBooking);
+                            IO.println("Booking deleted");
                         } catch (IllegalArgumentException e) {
                             IO.println(e.getMessage());
                         }

@@ -16,6 +16,8 @@ public class CarBookingService {
     CarDao carDao = new CarDao();
     UserDao userDao = new UserDao();
 
+    
+    
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
         Objects.requireNonNull(startDate, "Pick up date");
         Objects.requireNonNull(endDate, "Return date");
@@ -43,6 +45,13 @@ public class CarBookingService {
             }
         }
         return true;
+    }
+    
+    public void deleteBooking(UUID id) {
+        boolean bookingDelete = carBookingDao.deleteBooking(id);
+        if (!bookingDelete) {
+            throw new IllegalArgumentException("That booking does not exist " + id);
+        }
     }
     
     public CarBookingService(CarBookingDao carBookingDao) {
