@@ -19,7 +19,7 @@ public class Main {
         CarDao carDao = new CarDao();
         CarService carService = new CarService(carDao);
         UserDao userDao = new UserDao();
-        UserService userService = new UserService();
+        UserService userService = new UserService(userDao);
         CarBookingDao carBookingDao = new CarBookingDao(carDao.getLot().length);
         CarBookingService carBookingService = new CarBookingService(carBookingDao);
         
@@ -56,6 +56,7 @@ public class Main {
                         try {
                             String inputIdText = IO.readln("What is your UUID?: ");
                             UUID parsedInputIdText = UUID.fromString(inputIdText);
+                            userService.getUserById(parsedInputIdText);
                             String inputCarText = IO.readln("What car's UUID?: ");
                             UUID parsedInputCarText = UUID.fromString(inputCarText);
                             String pickupDate = IO.readln("When would you like to pick the car up? " +
@@ -134,7 +135,7 @@ public class Main {
                         }
                         break;
                     case 7:
-                        for (User users : userDao.getUsers()) {
+                        for (User users : userService.getUsers()) {
                             IO.println(users);
                         }
                         break;

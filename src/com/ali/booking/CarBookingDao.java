@@ -22,6 +22,18 @@ public class CarBookingDao {
         }
         throw new RuntimeException("Sorry it is full");
     }
+    
+    public CarBooking findBookingById(UUID id) {
+        for (int i = 0; i < carBooking.length; i++) {
+            if (carBooking[i] == null) {
+                continue;
+            }
+            if (carBooking[i].getId().equals(id)) {
+                return carBooking[i];
+            }
+        }
+        return null;
+    }
 
     public CarBooking[] getCarBookings() {
         return carBooking;

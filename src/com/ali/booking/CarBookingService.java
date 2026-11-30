@@ -40,16 +40,7 @@ public class CarBookingService {
     public CarBooking bookCar(UUID userId, UUID carId, LocalDate startDate, LocalDate endDate) {
         // 1. Look up the user by userID
         //  - if not found, throw an exception or print an error
-        User matchingUser = null;
-        if (userId == null) {
-            throw new IllegalArgumentException("User does not exist");
-        }
-        for (User user : userDao.getUsers()) {
-            if (userId.equals(user.getUUID())) {
-                matchingUser = user;
-                break;
-            }
-        }
+        User matchingUser = userDao.findUserById(userId);
         if (matchingUser == null) {
             throw new IllegalArgumentException("Sorry. There is no match for that ID");
         }
