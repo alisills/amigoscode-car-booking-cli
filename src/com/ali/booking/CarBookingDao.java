@@ -10,8 +10,7 @@ enum BookingStatus {
 
 // Data Access Object
 public class CarBookingDao {
-    private CarBooking[] carBooking;
-    private String save;
+    private final CarBooking[] carBooking;
     public CarBookingDao(int capacity) {
         carBooking = new CarBooking[capacity]; 
     }

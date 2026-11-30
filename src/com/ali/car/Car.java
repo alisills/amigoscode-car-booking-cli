@@ -5,10 +5,10 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class Car {
-    private UUID id;
-    private String regNumber;
+    private final UUID id;
+    private final String regNumber;
     private BigDecimal rentalPricePerDay;
-    private Brand brand;
+    private final Brand brand;
     private boolean isElectric;
 
     public Car(UUID id, String regNumber, BigDecimal rentalPricePerDay, Brand brand, 
