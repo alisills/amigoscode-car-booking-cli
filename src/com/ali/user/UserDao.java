@@ -26,6 +26,8 @@ public class UserDao {
         return matchingUser;
     }
     
-    public User[] getUsers() {return users;}
+    public User[] getUsers() {
+        return users.clone();
+    }
 }
 

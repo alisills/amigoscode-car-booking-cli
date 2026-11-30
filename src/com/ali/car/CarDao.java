@@ -38,7 +38,7 @@ public class CarDao {
     }
     
     public Car[] getCars() {
-        return cars;
+        return cars.clone();
     }
             
 }
