@@ -23,9 +23,5 @@ public class CarDao {
     public Car[] getLot() {
         return cars;
     }
-
-    public String getBrand() {
-        return Arrays.toString(Brand.values());
-    }
             
 }
