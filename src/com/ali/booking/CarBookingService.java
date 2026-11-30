@@ -74,18 +74,8 @@ public class CarBookingService {
         
         // 5. Check whether an active booking already holds this car
         //  - if it does, reject: the car is not available
-        for (CarBooking carBooking : allCurrentBookings) {
-            if (carBooking == null) {
-                continue;
-            }
-            var bookedCar = carBooking.getCar();
-            var  sameCar = bookedCar.getId().equals(carId);
-            boolean isActive = carBooking.getStatus() == BookingStatus.ACTIVE;
-            
-            if (sameCar && isActive) {
-                throw new IllegalArgumentException("The requested car is already booked");
-            }
-           
+        if (!isCarAvailable(carId)) {
+            throw new IllegalStateException("The car is already booked");
         }
         // 6. Count the days with ChronoUnit.DAYS.between(startDate, endDate)
         long rentalDays = ChronoUnit.DAYS.between(startDate, endDate);

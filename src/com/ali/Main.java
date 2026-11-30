@@ -68,7 +68,7 @@ public class Main {
                             CarBooking bookingConfirm = carBookingService.bookCar(parsedInputIdText, parsedInputCarText, parsedPickupDate, parsedReturnDate);
                             IO.println("Your confirmation is as follows: " + bookingConfirm);
                             IO.println("Your booking ID: " + bookingConfirm.getId());
-                        } catch (IllegalArgumentException | DateTimeParseException e) {
+                        } catch (IllegalArgumentException | DateTimeParseException | IllegalStateException e) {
                             IO.println(e.getMessage());
                         }
                         break;
