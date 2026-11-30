@@ -1,24 +1,3 @@
-/*
-TODO: 
-1. All 8 menu options work
-2. Booking a care that's already booked is rejected
-3. Deleting a booking makes the care available again
-4. The price equals the daily rate times the number of days
-5. The menu keeps looping until you pick Exit
- */
-
-/* ! When booking a car, check whether the car is already booked. If it is, reject the booking and tell the user.
-        A car becomes available again only when its booking is deleted.
- */
-
-/* # DEFINITION OF DONE
-* All eight menu options work end to end
-* Booking an already booked car is rejected with a clear message
-* Deleting a booking makes the car available again
-* Price equals rental price per day multiplied by the number of days
-* The CLI loops until option 8 is selected
-* */
-
 package com.ali;
 
 import com.ali.booking.CarBooking;
@@ -30,12 +9,8 @@ import com.ali.car.CarService;
 import com.ali.user.User;
 import com.ali.user.UserDao;
 import com.ali.user.UserService;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.InputMismatchException;
-import java.util.Locale;
-import java.util.Scanner;
 import java.util.UUID;
 
 public class Main {
