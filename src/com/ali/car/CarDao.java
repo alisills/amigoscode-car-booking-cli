@@ -1,7 +1,8 @@
 package com.ali.car;
 
+import com.ali.user.User;
+
 import java.math.BigDecimal;
-import java.util.Arrays;
 import java.util.UUID;
 
 
@@ -20,6 +21,20 @@ public class CarDao {
                 new Car(UUID.fromString("92845ab1-d5ab-4576-98ce-fa899c2010b5"), "4",
                             BigDecimal.valueOf(95), Brand.AUDI, false),    
         };
+    }
+    
+    public Car findCarById(UUID id) {
+        Car matchingCar = null;
+        if (id == null) {
+            throw new IllegalArgumentException("Car does not exist");
+        }
+        for (Car car : cars) {
+            if (id.equals(car.getId())) {
+                matchingCar = car;
+                break;
+            }
+        }
+        return matchingCar;
     }
     
     public Car[] getLot() {

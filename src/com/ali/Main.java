@@ -93,7 +93,7 @@ public class Main {
                                     continue;
                                 }
                                 var owner = carBooking.getUser();
-                                var ownersId = owner.getUUID();
+                                var ownersId = owner.getId();
                                 if (ownersId.equals(parsedUserInputIdText)) {
                                     IO.println(carBooking.getCar());
                                     IO.println(carBooking.getUser());

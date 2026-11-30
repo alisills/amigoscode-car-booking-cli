@@ -12,7 +12,7 @@ public class User {
         this.name = name;
     }
 
-    public UUID getUUID() {
+    public UUID getId() {
         return id;
     }
 

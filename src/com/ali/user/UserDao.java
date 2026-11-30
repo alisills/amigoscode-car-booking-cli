@@ -12,6 +12,20 @@ public class UserDao {
         };
     }
     
+    public User findUserById(UUID id) {
+        User matchingUser = null;
+        if (id == null) {
+            throw new IllegalArgumentException("User does not exist");
+        }
+        for (User user : users) {
+            if (id.equals(user.getId())) {
+                matchingUser = user;
+                break;
+            }
+        }
+        return matchingUser;
+    }
+    
     public User[] getUsers() {return users;}
 }
 

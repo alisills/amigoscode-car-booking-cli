@@ -56,17 +56,10 @@ public class CarBookingService {
 
         // 2. Look up the car by carId
         //  - if not found, throw an exception or print an error
-        Car matchingCar = null;
-        for (Car car : carDao.getLot()) {
-            if (carId.equals(car.getId())) {
-                matchingCar = car;
-                break;
-            }
-        }
+        Car matchingCar = carDao.findCarById(carId);
         if (matchingCar == null) {
             throw new IllegalArgumentException("Sorry. There is no match for that car ID");
         }
-        
         // 3. Validate the dates:
         //  - startDate must not be in the past
         //  - endDate must be after startDate
