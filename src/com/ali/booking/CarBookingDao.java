@@ -36,7 +36,7 @@ public class CarBookingDao {
     }
 
     public CarBooking[] getCarBookings() {
-        return carBooking;
+        return carBooking.clone();
     }
 
     public boolean deleteBooking (UUID id) {

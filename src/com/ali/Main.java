@@ -86,19 +86,18 @@ public class Main {
                         try {
                             String inputUserIdText = IO.readln("What is your UUID?: ");
                             UUID parsedUserInputIdText = UUID.fromString(inputUserIdText);
-                            for (CarBooking carBooking : carBookingDao.getCarBookings()) {
+                            userService.getUserById(parsedUserInputIdText);
+                            CarBooking[] userBookings = carBookingService.getBookingsForUser(parsedUserInputIdText);
+                            for (CarBooking carBooking : userBookings) {
                                 if (carBooking == null) {
                                     continue;
                                 }
-                                var owner = carBooking.getUser();
-                                var ownersId = owner.getId();
-                                if (ownersId.equals(parsedUserInputIdText)) {
-                                    IO.println(carBooking.getCar());
-                                    IO.println(carBooking.getUser());
+                                IO.println(carBooking.getCar());
+                            }   if (userBookings.length == 0) {
+                                IO.println("This user has no bookings.");
                                 }
                                 
-                            }
-                        } catch (IllegalArgumentException e) {
+                            } catch (IllegalArgumentException e) {
                             IO.println(e.getMessage());
                         }
                         break;

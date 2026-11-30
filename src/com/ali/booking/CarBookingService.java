@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -18,6 +19,22 @@ public class CarBookingService {
 
     public CarBooking[] getBookings() {
         return carBookingDao.getCarBookings();
+    }
+    
+    public CarBooking[] getBookingsForUser(UUID id) {
+        CarBooking[] allBookings = getBookings();
+        CarBooking[] matchingBookings = new CarBooking[allBookings.length];
+        int matchCount = 0;
+        for (CarBooking carBooking : allBookings) {
+            if (carBooking == null) {
+                continue;
+            }
+            if (carBooking.getUser().getId().equals(id)) {
+                matchingBookings[matchCount] = carBooking;
+                matchCount++;
+            }
+        }
+        return Arrays.copyOf(matchingBookings, matchCount); 
     }
     
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
