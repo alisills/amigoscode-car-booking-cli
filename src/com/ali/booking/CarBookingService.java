@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.Objects;
 import java.util.UUID;
 
 public class CarBookingService {
@@ -15,6 +16,17 @@ public class CarBookingService {
     CarDao carDao = new CarDao();
     UserDao userDao = new UserDao();
 
+    private static void validateDates(LocalDate startDate, LocalDate endDate) {
+        Objects.requireNonNull(startDate, "Pick up date");
+        Objects.requireNonNull(endDate, "Return date");
+        if (startDate.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(startDate + " Should not be in the past");
+        }
+        if (!endDate.isAfter(startDate)) {
+            throw new IllegalArgumentException(startDate + " " + endDate + " return date must be after the pickup date");
+        }
+    }
+    
     public boolean isCarAvailable(UUID carId) {
         if (carId == null) {
             return false;
@@ -55,9 +67,7 @@ public class CarBookingService {
         //  - startDate must not be in the past
         //  - endDate must be after startDate
         //  - if invalid, throw IllegalArgumentException or print an error
-        if (startDate.isBefore(LocalDate.now()) || !endDate.isAfter(startDate)) {
-            throw new IllegalArgumentException("Invalid date");
-        }
+        validateDates(startDate, endDate);
         
         // 4. Get all current bookings
         CarBooking[] allCurrentBookings = carBookingDao.getCarBookings();

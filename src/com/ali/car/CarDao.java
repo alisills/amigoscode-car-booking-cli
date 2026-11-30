@@ -37,7 +37,7 @@ public class CarDao {
         return matchingCar;
     }
     
-    public Car[] getLot() {
+    public Car[] getCars() {
         return cars;
     }
             

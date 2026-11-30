@@ -20,7 +20,7 @@ public class Main {
         CarService carService = new CarService(carDao);
         UserDao userDao = new UserDao();
         UserService userService = new UserService(userDao);
-        CarBookingDao carBookingDao = new CarBookingDao(carDao.getLot().length);
+        CarBookingDao carBookingDao = new CarBookingDao(carDao.getCars().length);
         CarBookingService carBookingService = new CarBookingService(carBookingDao);
         
         
@@ -115,7 +115,7 @@ public class Main {
                         }
                         break;
                     case 5:
-                        for (Car car : carDao.getLot()) {
+                        for (Car car : carService.getCars()) {
                             if (car == null) {
                                 continue;
                             }
@@ -125,7 +125,7 @@ public class Main {
                         }
                         break;
                     case 6:
-                        for (Car car : carDao.getLot()) {
+                        for (Car car : carService.getCars()) {
                             if (car == null) {
                                 continue;
                             }
