@@ -2,12 +2,6 @@ package com.ali.booking;
 
 import java.util.UUID;
 
-enum BookingStatus {
-    ACTIVE,
-    CANCELLED,
-    COMPLETED
-}
-
 // Data Access Object
 public class CarBookingDao {
     private final CarBooking[] carBooking;
