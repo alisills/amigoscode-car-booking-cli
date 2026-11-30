@@ -17,10 +17,4 @@ public class CarService {
         return 1;
     }
     
-    /*public Car electricCars(Car car) {
-        if (car.isElectric()) {
-            return car;
-        }
-    }*/
-    
 }

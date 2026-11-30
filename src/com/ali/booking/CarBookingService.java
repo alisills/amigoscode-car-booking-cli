@@ -14,6 +14,24 @@ public class CarBookingService {
     private final CarBookingDao carBookingDao;
     CarDao carDao = new CarDao();
     UserDao userDao = new UserDao();
+
+    public boolean isCarAvailable(UUID carId) {
+        if (carId == null) {
+            return false;
+        }
+        for (int i = 0; i < carBookingDao.getCarBookings().length; i++) {
+            CarBooking booking = carBookingDao.getCarBookings()[i];
+            if (booking == null) {
+                continue;
+            }
+            Car car = booking.getCar();
+            
+            if (carId.equals(car.getId()) && booking.getStatus() == BookingStatus.ACTIVE) {
+                return false;
+            }
+        }
+        return true;
+    }
     
     public CarBookingService(CarBookingDao carBookingDao) {
         this.carBookingDao = carBookingDao;
@@ -46,7 +64,7 @@ public class CarBookingService {
             }
         }
         if (matchingCar == null) {
-            IO.println("Car is not available");
+            throw new IllegalArgumentException("Sorry. There is no match for that car ID");
         }
         
         // 3. Validate the dates:
