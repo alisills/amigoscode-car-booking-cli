@@ -59,6 +59,7 @@ public class Main {
                             userService.getUserById(parsedInputIdText);
                             String inputCarText = IO.readln("What car's UUID?: ");
                             UUID parsedInputCarText = UUID.fromString(inputCarText);
+                            carService.getCarById(parsedInputCarText);
                             String pickupDate = IO.readln("When would you like to pick the car up? " +
                                     "Input the date as YYYY-MM-DD. ex: 2026-12-01: ");
                             LocalDate parsedPickupDate = LocalDate.parse(pickupDate);

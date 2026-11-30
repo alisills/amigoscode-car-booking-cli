@@ -1,6 +1,7 @@
 package com.ali.car;
 
-import java.util.Arrays;
+import java.util.Objects;
+import java.util.UUID;
 
 public class CarService {
     private final CarDao carDao;
@@ -10,11 +11,13 @@ public class CarService {
         this.carDao = carDao;
     }
 
-    public int registerNewCar(Car car) {
-        if (car != null) {
-            IO.println("Okay new car...");
+    public Car getCarById(UUID id) {
+        Objects.requireNonNull(id, "carId");
+        Car matchingCar = carDao.findCarById(id);
+        if (matchingCar == null) {
+            throw new IllegalArgumentException("Sorry. There is no match for " + id);
         }
-        return 1;
+        return matchingCar;
     }
     
 }
