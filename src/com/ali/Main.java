@@ -103,7 +103,7 @@ public class Main {
                         }
                         break;
                     case 4:
-                        for (CarBooking carBooking : carBookingDao.getCarBookings()) {
+                        for (CarBooking carBooking : carBookingService.getBookings()) {
                             if (carBooking == null) {
                                 continue;
                             }

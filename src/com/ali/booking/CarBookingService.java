@@ -16,7 +16,9 @@ public class CarBookingService {
     CarDao carDao = new CarDao();
     UserDao userDao = new UserDao();
 
-    
+    public CarBooking[] getBookings() {
+        return carBookingDao.getCarBookings();
+    }
     
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
         Objects.requireNonNull(startDate, "Pick up date");
