@@ -37,10 +37,7 @@ public class CarBookingDao {
                 continue;
             }
             if (carBooking[i].getId().equals(id)) {
-                CarBooking[] remainingBookings = new CarBooking[carBooking.length - 1];
-                System.arraycopy(carBooking, 0, remainingBookings, 0, i);
-                System.arraycopy(carBooking, i + 1, remainingBookings, i, carBooking.length - i - 1);
-                carBooking = remainingBookings;
+                carBooking[i] = carBooking[i].cancel();
                 return true;
             }
         }
