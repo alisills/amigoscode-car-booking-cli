@@ -29,6 +29,7 @@ public class CarBookingService {
     }
 
     public CarBooking[] getBookingsForUser(UUID id) {
+        userService.getUserById(id);
         CarBooking[] allBookings = getBookings();
         CarBooking[] matchingBookings = new CarBooking[allBookings.length];
         int matchCount = 0;
