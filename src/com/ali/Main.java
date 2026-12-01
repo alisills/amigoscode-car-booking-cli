@@ -85,14 +85,22 @@ public class Main {
             throw new IllegalArgumentException("Enter the date in YYYY-MM-DD format.");
         }
     }
+    
+    private static UUID askUUID(String prompt) {
+        String line = ask(prompt);
+        try {
+            return UUID.fromString(line);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Please enter a valid UUID");
+        }
+    }
 
     // Menu actions
     private static void bookCar(UserService userService, CarService carService, CarBookingService carBookingService) {
-        String inputIdText = ask("What is your UUID?: ");
-        UUID parsedInputIdText = UUID.fromString(inputIdText);
+        UUID parsedInputIdText = askUUID("What is your UUID?: ");
         userService.getUserById(parsedInputIdText);
-        String inputCarText = ask("What car's UUID?: ");
-        UUID parsedInputCarText = UUID.fromString(inputCarText);
+        
+        UUID parsedInputCarText = askUUID("What car's UUID?: ");
         carService.getCarById(parsedInputCarText);
         LocalDate parsedPickupDate = askDate("When would you like to pick the car up? " +
                 "Input the date as YYYY-MM-DD. ex: 2026-12-01: ");
@@ -103,15 +111,13 @@ public class Main {
     }
 
     private static void deleteBooking(CarBookingService carBookingService) {
-        String deleteBookingInput = ask("What is the UUID for the booking that you would like to delete? ");
-        UUID parsedDeleteBooking = UUID.fromString(deleteBookingInput);
+        UUID parsedDeleteBooking = askUUID("What is the UUID for the booking that you would like to delete? ");
         carBookingService.deleteBooking(parsedDeleteBooking);
         IO.println("Booking deleted");
     }
 
     private static void viewUserBookings(UserService userService, CarBookingService carBookingService) {
-        String inputUserIdText = ask("What is your UUID?: ");
-        UUID parsedUserInputIdText = UUID.fromString(inputUserIdText);
+        UUID parsedUserInputIdText = askUUID("What is your UUID?: ");
         userService.getUserById(parsedUserInputIdText);
         CarBooking[] userBookings = carBookingService.getBookingsForUser(parsedUserInputIdText);
         for (CarBooking carBooking : userBookings) {

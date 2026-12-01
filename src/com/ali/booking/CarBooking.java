@@ -5,6 +5,7 @@ import com.ali.user.User;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
 public class CarBooking {
@@ -18,13 +19,21 @@ public class CarBooking {
     private final LocalDateTime bookedAt;
 
     public CarBooking(UUID id, User user, Car car, LocalDate startDate, LocalDate endDate, BigDecimal price, BookingStatus status, LocalDateTime bookedAt) {
+        Objects.requireNonNull(id, "Id is required");
         this.id = id;
+        Objects.requireNonNull(user, "User is required");
         this.user = user;
+        Objects.requireNonNull(car, "Car is required");
         this.car = car;
+        Objects.requireNonNull(startDate, "Start date is required");
         this.startDate = startDate;
+        Objects.requireNonNull(endDate, "End date is required");
         this.endDate = endDate;
+        Objects.requireNonNull(price, "Price is required");
         this.price = price;
+        Objects.requireNonNull(status, "Status is required");
         this.status = status;
+        Objects.requireNonNull(bookedAt, "Booking timestamp is required");
         this.bookedAt = bookedAt;
     }
 

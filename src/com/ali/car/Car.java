@@ -13,13 +13,16 @@ public class Car {
 
     public Car(UUID id, String regNumber, BigDecimal rentalPricePerDay, Brand brand, 
                boolean isElectric) {
+        Objects.requireNonNull(id, "Id is required.");
         this.id = id;
+        Objects.requireNonNull(regNumber, "A register number is required.");
         this.regNumber = regNumber;
         Objects.requireNonNull(rentalPricePerDay);
         if (rentalPricePerDay.signum() <= 0) {
             throw new IllegalArgumentException("The rental price must be positive " + rentalPricePerDay);
         }
         this.rentalPricePerDay = rentalPricePerDay;
+        Objects.requireNonNull(brand, "A brand is required.");
         this.brand = brand;
         this.isElectric = isElectric;
     }
