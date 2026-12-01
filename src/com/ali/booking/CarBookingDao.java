@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.UUID;
 
 public class CarBookingDao {
-    private static CarBooking[] carBooking = new CarBooking[0];
+    private CarBooking[] carBooking = new CarBooking[0];
     
     // Expands booking
     public void saveBooking(CarBooking singleBooking) {
