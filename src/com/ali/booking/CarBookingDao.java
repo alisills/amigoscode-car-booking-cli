@@ -5,10 +5,7 @@ import java.util.UUID;
 
 // Data Access Object
 public class CarBookingDao {
-    private CarBooking[] carBooking;
-    public CarBookingDao() {
-        carBooking = new CarBooking[0]; 
-    }
+    private static CarBooking[] carBooking = new CarBooking[0];
     
     // Check to see if there is empty space
     public void saveBooking(CarBooking singleBooking) {

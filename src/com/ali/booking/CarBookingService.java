@@ -1,9 +1,9 @@
 package com.ali.booking;
 
 import com.ali.car.Car;
-import com.ali.car.CarDao;
+import com.ali.car.CarService;
 import com.ali.user.User;
-import com.ali.user.UserDao;
+import com.ali.user.UserService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -14,8 +14,14 @@ import java.util.UUID;
 
 public class CarBookingService {
     private final CarBookingDao carBookingDao;
-    CarDao carDao = new CarDao();
-    UserDao userDao = new UserDao();
+    private final CarService carService;
+    private final UserService userService;
+    
+    public CarBookingService() {
+        carBookingDao = new CarBookingDao();
+        carService = new CarService();
+        userService = new UserService();
+    }
 
     public CarBooking[] getBookings() {
         return carBookingDao.getBookings();
@@ -38,7 +44,7 @@ public class CarBookingService {
     }
 
     public Car[] getAvailableCars() {
-        Car[] allCars = carDao.getCars();
+        Car[] allCars = carService.getCars();
         Car[] availableCars = new Car[allCars.length];
         int availableCount = 0;
         for (Car car : allCars) {
@@ -79,11 +85,8 @@ public class CarBookingService {
     }
     
     public boolean isCarAvailable(UUID carId) {
-        if (carId == null) {
-            return false;
-        }
-        for (int i = 0; i < carBookingDao.getBookings().length; i++) {
-            CarBooking booking = carBookingDao.getBookings()[i];
+        carService.getCarById(carId);
+        for (CarBooking booking : carBookingDao.getBookings()) {
             if (booking == null) {
                 continue;
             }
@@ -102,25 +105,15 @@ public class CarBookingService {
             throw new IllegalArgumentException("That booking does not exist " + id);
         }
     }
-    
-    public CarBookingService(CarBookingDao carBookingDao) {
-        this.carBookingDao = carBookingDao;
-    }
 
     public CarBooking bookCar(UUID userId, UUID carId, LocalDate startDate, LocalDate endDate) {
         // 1. Look up the user by userID
         //  - if not found, throw an exception or print an error
-        User matchingUser = userDao.findUserById(userId);
-        if (matchingUser == null) {
-            throw new IllegalArgumentException("Sorry. There is no match for that ID");
-        }
+        User matchingUser = userService.getUserById(userId);
 
         // 2. Look up the car by carId
         //  - if not found, throw an exception or print an error
-        Car matchingCar = carDao.findCarById(carId);
-        if (matchingCar == null) {
-            throw new IllegalArgumentException("Sorry. There is no match for that car ID");
-        }
+        Car matchingCar = carService.getCarById(carId);
         // 3. Validate the dates:
         //  - startDate must not be in the past
         //  - endDate must be after startDate
@@ -128,7 +121,6 @@ public class CarBookingService {
         validateDates(startDate, endDate);
         
         // 4. Get all current bookings
-        CarBooking[] allCurrentBookings = carBookingDao.getBookings();
         
         // 5. Check whether an active booking already holds this car
         //  - if it does, reject: the car is not available

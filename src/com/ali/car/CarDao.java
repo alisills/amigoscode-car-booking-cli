@@ -1,11 +1,7 @@
 package com.ali.car;
 
-import com.ali.user.User;
-
 import java.math.BigDecimal;
 import java.util.UUID;
-
-
 // Data Access Object
 public class CarDao {
     private static final Car[] cars;

@@ -1,16 +1,13 @@
 package com.ali.car;
 
-import com.ali.user.User;
-
 import java.util.Objects;
 import java.util.UUID;
 
 public class CarService {
     private final CarDao carDao;
-    
     // Pass the DAO into the service
-    public CarService(CarDao carDao) {
-        this.carDao = carDao;
+    public CarService() {
+        carDao = new CarDao();
     }
 
     public Car[] getCars() {

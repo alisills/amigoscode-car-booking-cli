@@ -15,6 +15,10 @@ public class Car {
                boolean isElectric) {
         this.id = id;
         this.regNumber = regNumber;
+        Objects.requireNonNull(rentalPricePerDay);
+        if (rentalPricePerDay.signum() <= 0) {
+            throw new IllegalArgumentException("The rental price must be positive " + rentalPricePerDay);
+        }
         this.rentalPricePerDay = rentalPricePerDay;
         this.brand = brand;
         this.isElectric = isElectric;
