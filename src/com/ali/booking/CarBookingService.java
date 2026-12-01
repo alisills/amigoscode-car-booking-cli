@@ -4,6 +4,7 @@ import com.ali.car.Car;
 import com.ali.car.CarService;
 import com.ali.user.User;
 import com.ali.user.UserService;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -16,7 +17,7 @@ public class CarBookingService {
     private final CarBookingDao carBookingDao;
     private final CarService carService;
     private final UserService userService;
-    
+
     public CarBookingService() {
         carBookingDao = new CarBookingDao();
         carService = new CarService();
@@ -26,7 +27,7 @@ public class CarBookingService {
     public CarBooking[] getBookings() {
         return carBookingDao.getBookings();
     }
-    
+
     public CarBooking[] getBookingsForUser(UUID id) {
         CarBooking[] allBookings = getBookings();
         CarBooking[] matchingBookings = new CarBooking[allBookings.length];
@@ -40,7 +41,7 @@ public class CarBookingService {
                 matchCount++;
             }
         }
-        return Arrays.copyOf(matchingBookings, matchCount); 
+        return Arrays.copyOf(matchingBookings, matchCount);
     }
 
     public Car[] getAvailableCars() {
@@ -48,7 +49,7 @@ public class CarBookingService {
         Car[] availableCars = new Car[allCars.length];
         int availableCount = 0;
         for (Car car : allCars) {
-            if(car == null) {
+            if (car == null) {
                 continue;
             }
             if (isCarAvailable(car.getId())) {
@@ -58,7 +59,7 @@ public class CarBookingService {
         }
         return Arrays.copyOf(availableCars, availableCount);
     }
-    
+
     public Car[] getAvailableElectricCars() {
         Car[] allElectricCars = getAvailableCars();
         Car[] electricCars = new Car[allElectricCars.length];
@@ -66,13 +67,13 @@ public class CarBookingService {
         for (Car car : allElectricCars) {
             if (car.isElectric()) {
                 electricCars[electricCount] = car;
-                electricCount++;  
+                electricCount++;
             }
-            
+
         }
         return Arrays.copyOf(electricCars, electricCount);
     }
-    
+
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
         Objects.requireNonNull(startDate, "Pick up date");
         Objects.requireNonNull(endDate, "Return date");
@@ -83,7 +84,7 @@ public class CarBookingService {
             throw new IllegalArgumentException(startDate + " " + endDate + " return date must be after the pickup date");
         }
     }
-    
+
     public boolean isCarAvailable(UUID carId) {
         carService.getCarById(carId);
         for (CarBooking booking : carBookingDao.getBookings()) {
@@ -91,14 +92,14 @@ public class CarBookingService {
                 continue;
             }
             Car car = booking.getCar();
-            
+
             if (carId.equals(car.getId()) && booking.getStatus() == BookingStatus.ACTIVE) {
                 return false;
             }
         }
         return true;
     }
-    
+
     public void deleteBooking(UUID id) {
         boolean bookingDelete = carBookingDao.deleteBooking(id);
         if (!bookingDelete) {
@@ -107,37 +108,25 @@ public class CarBookingService {
     }
 
     public CarBooking bookCar(UUID userId, UUID carId, LocalDate startDate, LocalDate endDate) {
-        // 1. Look up the user by userID
-        //  - if not found, throw an exception or print an error
         User matchingUser = userService.getUserById(userId);
-
-        // 2. Look up the car by carId
-        //  - if not found, throw an exception or print an error
         Car matchingCar = carService.getCarById(carId);
-        // 3. Validate the dates:
-        //  - startDate must not be in the past
-        //  - endDate must be after startDate
-        //  - if invalid, throw IllegalArgumentException or print an error
+
         validateDates(startDate, endDate);
-        
-        // 4. Get all current bookings
-        
-        // 5. Check whether an active booking already holds this car
-        //  - if it does, reject: the car is not available
+
         if (!isCarAvailable(carId)) {
             throw new IllegalStateException("The car is already booked");
         }
-        // 6. Count the days with ChronoUnit.DAYS.between(startDate, endDate)
+
         long rentalDays = ChronoUnit.DAYS.between(startDate, endDate);
-        // 7. Calculate the price: car.getRentalPricePerDay() x numberOfDays
+
         BigDecimal calculatedPrice = matchingCar.getRentalPricePerDay().multiply(BigDecimal.valueOf(rentalDays));
-        // 8. Build a carBooking with a UUID, user, car, dates, price,
+
         LocalDateTime now = LocalDateTime.now();
-        CarBooking carBooking = new CarBooking(UUID.randomUUID(),matchingUser, matchingCar,startDate,endDate,calculatedPrice, 
+
+        CarBooking carBooking = new CarBooking(UUID.randomUUID(), matchingUser, matchingCar, startDate, endDate, calculatedPrice,
                 BookingStatus.ACTIVE, now);
-        // 9. Save the booking through the DAO
+
         carBookingDao.saveBooking(carBooking);
-        // 10. Return the saved
 
         return carBooking;
     }
