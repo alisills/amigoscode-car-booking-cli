@@ -28,6 +28,10 @@ public class CarBooking {
         this.bookedAt = bookedAt;
     }
 
+    public CarBooking cancel() {
+        return new CarBooking(this.id, this.user, this.car, this.startDate, this.endDate, this.price, BookingStatus.CANCELLED, this.bookedAt);
+    }
+    
     public UUID getId() {
         return id;
     }

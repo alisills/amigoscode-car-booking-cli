@@ -3,14 +3,13 @@ package com.ali.booking;
 import java.util.Arrays;
 import java.util.UUID;
 
-// Data Access Object
 public class CarBookingDao {
     private static CarBooking[] carBooking = new CarBooking[0];
     
-    // Check to see if there is empty space
+    // Expands booking
     public void saveBooking(CarBooking singleBooking) {
         if (singleBooking == null) {
-            throw new IllegalArgumentException ("That is an invalid input");
+            throw new IllegalArgumentException ("Booking is required");
         }
         carBooking = Arrays.copyOf(carBooking, carBooking.length + 1);
         carBooking[carBooking.length - 1] = singleBooking;

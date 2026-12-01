@@ -15,7 +15,7 @@ public class UserDao {
     public User findUserById(UUID id) {
         User matchingUser = null;
         if (id == null) {
-            throw new IllegalArgumentException("User does not exist");
+            throw new IllegalArgumentException("Car Id is required");
         }
         for (User user : users) {
             if (id.equals(user.getId())) {

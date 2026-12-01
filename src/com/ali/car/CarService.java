@@ -5,7 +5,6 @@ import java.util.UUID;
 
 public class CarService {
     private final CarDao carDao;
-    // Pass the DAO into the service
     public CarService() {
         carDao = new CarDao();
     }
