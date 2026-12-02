@@ -45,7 +45,7 @@ public class Main {
                         cancelBooking(carBookingService);
                         break;
                     case "3":
-                        viewUserBookings(userService, carBookingService);
+                        viewUserBookings(carBookingService);
                         break;
                     case "4":
                         viewAllBookings(carBookingService);
@@ -127,9 +127,8 @@ public class Main {
         IO.println("Booking cancelled");
     }
 
-    private static void viewUserBookings(UserService userService, CarBookingService carBookingService) {
+    private static void viewUserBookings(CarBookingService carBookingService) {
         UUID parsedUserInputIdText = askUUID("What is your UUID?: ");
-        userService.getUserById(parsedUserInputIdText);
         CarBooking[] userBookings = carBookingService.getBookingsForUser(parsedUserInputIdText);
         printAll("The user has no bookings", userBookings);
     }
