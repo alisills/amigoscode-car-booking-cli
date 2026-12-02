@@ -17,7 +17,7 @@ public class CarService {
         Objects.requireNonNull(id, "carId");
         Car matchingCar = carDao.findCarById(id);
         if (matchingCar == null) {
-            throw new IllegalArgumentException("Sorry. There is no match for " + id);
+            throw new IllegalArgumentException("No car found with id " + id);
         }
         return matchingCar;
     }

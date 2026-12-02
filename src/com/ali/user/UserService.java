@@ -18,7 +18,7 @@ public class UserService {
         Objects.requireNonNull(id, "userId");
         User matchingUser = userDao.findUserById(id);
         if (matchingUser == null) {
-            throw new IllegalArgumentException("Sorry. There is no match for " + id);
+            throw new IllegalArgumentException("No user found with id " + id);
         }
         return matchingUser;
     }

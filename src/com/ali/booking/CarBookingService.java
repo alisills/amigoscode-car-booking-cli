@@ -33,11 +33,12 @@ public class CarBookingService {
 
     public Car[] getAvailableCars() {
         Car[] allCars = carService.getCars();
+        CarBooking[] bookings = getBookings();
         boolean slotPerCar[] = new boolean[allCars.length];
         int availableCount = 0;
         for (int i = 0; i < allCars.length; i++) {
             Car car = allCars[i];
-            slotPerCar[i] = isKnownCarAvailable(car);
+            slotPerCar[i] = isKnownCarAvailable(car, bookings);
             if (slotPerCar[i]) {
                 availableCount++;
             }
@@ -83,15 +84,9 @@ public class CarBookingService {
         }
     }
 
-    public boolean isCarAvailable(UUID carId) {
-        Car cId = carService.getCarById(carId);
-        return isKnownCarAvailable(cId);
-    }
-
-    private boolean isKnownCarAvailable(Car car){
-        for (CarBooking booking : carBookingDao.getBookings()) {
+    private boolean isKnownCarAvailable(Car car, CarBooking[] bookings){
+        for (CarBooking booking : bookings) {
             Car bookedCar = booking.getCar();
-
             if (bookedCar.getId().equals(car.getId()) && booking.getStatus() == BookingStatus.ACTIVE) {
                 return false;
             }
@@ -112,7 +107,7 @@ public class CarBookingService {
 
         validateDates(startDate, endDate);
 
-        if (!isKnownCarAvailable(matchingCar)) {
+        if (!isKnownCarAvailable(matchingCar, getBookings())) {
             throw new IllegalStateException("The car is already booked");
         }
 

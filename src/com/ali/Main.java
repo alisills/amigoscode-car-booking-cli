@@ -9,6 +9,7 @@ import com.ali.user.UserService;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Main {
@@ -22,8 +23,8 @@ public class Main {
         while (true) {
             IO.println("\n--- Main Menu --- \n");
             IO.println("1 - Book Car");
-            IO.println("2 - Cancel Booking");
-            IO.println("3 - View User Bookings");
+            IO.println("2 - Delete Booking");
+            IO.println("3 - View All User Booked Cars");
             IO.println("4 - View All Bookings");
             IO.println("5 - View Available Cars");
             IO.println("6 - View Available Electric Cars");
@@ -82,7 +83,7 @@ public class Main {
         try {
             return LocalDate.parse(line2);
         } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException("Enter the date in YYYY-MM-DD format.");
+            throw new IllegalArgumentException("Invalid date: " + line2 + ". Enter the date in YYYY-MM-DD format", e);
         }
     }
     
@@ -91,28 +92,38 @@ public class Main {
         try {
             return UUID.fromString(line);
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("Please enter a valid UUID");
+            throw new IllegalArgumentException("Invalid UUID: " + line + ". Example: 8ca51d2b-aaaf-4bf2-834a-e02964e10fc3", e);
+        }
+    }
+    
+    private static void printAll(String emptyMessage, Object[] items) {
+        if (items.length == 0) {
+            IO.println(emptyMessage);
+        }
+        for (Object o : items) {
+            IO.println(o);
         }
     }
 
     // Menu actions
     private static void bookCar(UserService userService, CarService carService, CarBookingService carBookingService) {
-        UUID parsedInputIdText = askUUID("What is your UUID?: ");
-        userService.getUserById(parsedInputIdText);
-        
-        UUID parsedInputCarText = askUUID("What car's UUID?: ");
-        carService.getCarById(parsedInputCarText);
+        viewUsers(userService);
+        UUID userId = askUUID("Enter the user's ID: ");
+        userService.getUserById(userId);
+        viewAvailableCars(carBookingService);
+        UUID carId = askUUID("Enter the car's ID ");
+        carService.getCarById(carId);
         LocalDate parsedPickupDate = askDate("When would you like to pick the car up? " +
                 "Input the date as YYYY-MM-DD. ex: 2026-12-01: ");
         LocalDate parsedReturnDate = askDate("When do you plan on returning the car? " + "Input the date as YYYY-MM-DD. ex 2026-12-01");
-        CarBooking bookingConfirm = carBookingService.bookCar(parsedInputIdText, parsedInputCarText, parsedPickupDate, parsedReturnDate);
+        CarBooking bookingConfirm = carBookingService.bookCar(userId, carId, parsedPickupDate, parsedReturnDate);
         IO.println("Your confirmation is as follows: " + bookingConfirm);
         IO.println("Your booking ID: " + bookingConfirm.getId());
     }
 
     private static void cancelBooking(CarBookingService carBookingService) {
-        UUID parsedDeleteBooking = askUUID("What is the UUID for the booking that you would like to delete? ");
-        carBookingService.cancelBooking(parsedDeleteBooking);
+        UUID bookingId = askUUID("What is the UUID for the booking that you would like to delete? ");
+        carBookingService.cancelBooking(bookingId);
         IO.println("Booking cancelled");
     }
 
@@ -120,48 +131,26 @@ public class Main {
         UUID parsedUserInputIdText = askUUID("What is your UUID?: ");
         userService.getUserById(parsedUserInputIdText);
         CarBooking[] userBookings = carBookingService.getBookingsForUser(parsedUserInputIdText);
-        for (CarBooking carBooking : userBookings) {
-            IO.println(carBooking);
-        }
-        if (userBookings.length == 0) {
-            IO.println("The user has no bookings");
-        }
+        printAll("The user has no bookings", userBookings);
     }
 
     private static void viewAllBookings(CarBookingService carBookingService) {
         CarBooking[] allBookings = carBookingService.getBookings();
-        if (allBookings.length == 0) {
-            IO.println("No bookings.");
-        }
-        for (CarBooking carBooking : allBookings) {
-            IO.println(carBooking);
-        }
+        printAll("No bookings.", allBookings);
     }
 
     private static void viewAvailableCars(CarBookingService carBookingService) {
         Car[] allCars = carBookingService.getAvailableCars();
-        if (allCars.length == 0) {
-            IO.println("No cars available");
-        }
-        for (Car car : allCars) {
-            IO.println(car);
-        }
+        printAll("No cars available", allCars);
     }
 
     private static void viewAvailableElectricCars(CarBookingService carBookingService) {
         Car[] allElectricCars = carBookingService.getAvailableElectricCars();
-        if (allElectricCars.length == 0) {
-            IO.println("No Electric cars available");
-        }
-        for (Car car : allElectricCars) {
-            IO.println(car);
-        }
+        printAll("No Electric cars available", allElectricCars);
     }
 
     private static void viewUsers(UserService userService) {
-        for (User users : userService.getUsers()) {
-            IO.println(users);
-        }
+        printAll("No users.", userService.getUsers());
     }
 
 }
