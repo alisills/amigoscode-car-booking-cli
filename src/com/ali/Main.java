@@ -22,8 +22,8 @@ public class Main {
         while (true) {
             IO.println("\n--- Main Menu --- \n");
             IO.println("1 - Book Car");
-            IO.println("2 - Delete Booking");
-            IO.println("3 - View All User Booked Cars");
+            IO.println("2 - Cancel Booking");
+            IO.println("3 - View User Bookings");
             IO.println("4 - View All Bookings");
             IO.println("5 - View Available Cars");
             IO.println("6 - View Available Electric Cars");
@@ -41,7 +41,7 @@ public class Main {
                         bookCar(userService, carService, carBookingService);
                         break;
                     case "2":
-                        deleteBooking(carBookingService);
+                        cancelBooking(carBookingService);
                         break;
                     case "3":
                         viewUserBookings(userService, carBookingService);
@@ -62,7 +62,7 @@ public class Main {
                         IO.println("Please enter a number between 1 and 8");
                 }
             } catch (IllegalArgumentException | IllegalStateException e) {
-                IO.print(e.getMessage());
+                IO.println(e.getMessage());
             }
         }
     }
@@ -104,16 +104,16 @@ public class Main {
         carService.getCarById(parsedInputCarText);
         LocalDate parsedPickupDate = askDate("When would you like to pick the car up? " +
                 "Input the date as YYYY-MM-DD. ex: 2026-12-01: ");
-        LocalDate parsedReturnDate = askDate("When do you plan on returning the car? ");
+        LocalDate parsedReturnDate = askDate("When do you plan on returning the car? " + "Input the date as YYYY-MM-DD. ex 2026-12-01");
         CarBooking bookingConfirm = carBookingService.bookCar(parsedInputIdText, parsedInputCarText, parsedPickupDate, parsedReturnDate);
         IO.println("Your confirmation is as follows: " + bookingConfirm);
         IO.println("Your booking ID: " + bookingConfirm.getId());
     }
 
-    private static void deleteBooking(CarBookingService carBookingService) {
+    private static void cancelBooking(CarBookingService carBookingService) {
         UUID parsedDeleteBooking = askUUID("What is the UUID for the booking that you would like to delete? ");
-        carBookingService.deleteBooking(parsedDeleteBooking);
-        IO.println("Booking deleted");
+        carBookingService.cancelBooking(parsedDeleteBooking);
+        IO.println("Booking cancelled");
     }
 
     private static void viewUserBookings(UserService userService, CarBookingService carBookingService) {
@@ -121,13 +121,10 @@ public class Main {
         userService.getUserById(parsedUserInputIdText);
         CarBooking[] userBookings = carBookingService.getBookingsForUser(parsedUserInputIdText);
         for (CarBooking carBooking : userBookings) {
-            if (carBooking == null) {
-                continue;
-            }
-            IO.println(carBooking.getCar());
+            IO.println(carBooking);
         }
         if (userBookings.length == 0) {
-            IO.println("This user has no bookings.");
+            IO.println("The user has no bookings");
         }
     }
 

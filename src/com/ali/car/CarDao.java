@@ -22,7 +22,7 @@ public class CarDao {
     public Car findCarById(UUID id) {
         Car matchingCar = null;
         if (id == null) {
-            throw new IllegalArgumentException("Car does not exist");
+            throw new IllegalArgumentException("Car ID is required");
         }
         for (Car car : cars) {
             if (id.equals(car.getId())) {

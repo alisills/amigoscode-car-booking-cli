@@ -15,7 +15,7 @@ public class CarBooking {
     private final LocalDate startDate;
     private final LocalDate endDate;
     private final BigDecimal price;
-    private final BookingStatus status;
+    private BookingStatus status;
     private final LocalDateTime bookedAt;
 
     public CarBooking(UUID id, User user, Car car, LocalDate startDate, LocalDate endDate, BigDecimal price, BookingStatus status, LocalDateTime bookedAt) {
@@ -35,10 +35,6 @@ public class CarBooking {
         this.status = status;
         Objects.requireNonNull(bookedAt, "Booking timestamp is required");
         this.bookedAt = bookedAt;
-    }
-
-    public CarBooking cancel() {
-        return new CarBooking(this.id, this.user, this.car, this.startDate, this.endDate, this.price, BookingStatus.CANCELLED, this.bookedAt);
     }
     
     public UUID getId() {
@@ -61,6 +57,11 @@ public class CarBooking {
 
     public BookingStatus getStatus() {
         return status;
+    }
+
+    void setStatus(BookingStatus status) {
+        Objects.requireNonNull(status, "Status is required");
+        this.status = status;
     }
 
     public LocalDateTime getBookedAt() { return bookedAt; }

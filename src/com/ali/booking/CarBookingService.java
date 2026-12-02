@@ -4,12 +4,10 @@ import com.ali.car.Car;
 import com.ali.car.CarService;
 import com.ali.user.User;
 import com.ali.user.UserService;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.Arrays;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -30,80 +28,80 @@ public class CarBookingService {
 
     public CarBooking[] getBookingsForUser(UUID id) {
         userService.getUserById(id);
-        CarBooking[] allBookings = getBookings();
-        CarBooking[] matchingBookings = new CarBooking[allBookings.length];
-        int matchCount = 0;
-        for (CarBooking carBooking : allBookings) {
-            if (carBooking == null) {
-                continue;
-            }
-            if (carBooking.getUser().getId().equals(id)) {
-                matchingBookings[matchCount] = carBooking;
-                matchCount++;
-            }
-        }
-        return Arrays.copyOf(matchingBookings, matchCount);
+        return carBookingDao.getBookingsByUserId(id);
     }
 
     public Car[] getAvailableCars() {
         Car[] allCars = carService.getCars();
-        Car[] availableCars = new Car[allCars.length];
+        boolean slotPerCar[] = new boolean[allCars.length];
         int availableCount = 0;
-        for (Car car : allCars) {
-            if (car == null) {
-                continue;
-            }
-            if (isCarAvailable(car.getId())) {
-                availableCars[availableCount] = car;
+        for (int i = 0; i < allCars.length; i++) {
+            Car car = allCars[i];
+            slotPerCar[i] = isKnownCarAvailable(car);
+            if (slotPerCar[i]) {
                 availableCount++;
             }
         }
-        return Arrays.copyOf(availableCars, availableCount);
+        Car[] availableCars = new Car[availableCount];
+        int resultIndex = 0;
+        for (int i = 0; i < allCars.length; i++) {
+            if (slotPerCar[i]) {
+                availableCars[resultIndex] = allCars[i];
+                resultIndex++;
+            }
+        }
+        return availableCars;
     }
 
     public Car[] getAvailableElectricCars() {
-        Car[] allElectricCars = getAvailableCars();
-        Car[] electricCars = new Car[allElectricCars.length];
+        Car[] availableCars = getAvailableCars();
         int electricCount = 0;
-        for (Car car : allElectricCars) {
+        for (Car car : availableCars) {
             if (car.isElectric()) {
-                electricCars[electricCount] = car;
                 electricCount++;
             }
-
         }
-        return Arrays.copyOf(electricCars, electricCount);
+        Car[] electricCars = new Car[electricCount];
+        int resultIndex = 0;
+        for (Car car : availableCars) {
+            if (car.isElectric()) {
+               electricCars[resultIndex] = car;
+               resultIndex++;
+            }
+        }
+        return electricCars;
     }
 
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
         Objects.requireNonNull(startDate, "Pick up date");
         Objects.requireNonNull(endDate, "Return date");
         if (startDate.isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException(startDate + " Should not be in the past");
+            throw new IllegalArgumentException("Pickup date " + startDate + " is in the past.");
         }
         if (!endDate.isAfter(startDate)) {
-            throw new IllegalArgumentException(startDate + " " + endDate + " return date must be after the pickup date");
+            throw new IllegalArgumentException("Return date " + endDate + " must be after the pickup date " + startDate);
         }
     }
 
     public boolean isCarAvailable(UUID carId) {
-        carService.getCarById(carId);
-        for (CarBooking booking : carBookingDao.getBookings()) {
-            if (booking == null) {
-                continue;
-            }
-            Car car = booking.getCar();
+        Car cId = carService.getCarById(carId);
+        return isKnownCarAvailable(cId);
+    }
 
-            if (carId.equals(car.getId()) && booking.getStatus() == BookingStatus.ACTIVE) {
+    private boolean isKnownCarAvailable(Car car){
+        for (CarBooking booking : carBookingDao.getBookings()) {
+            Car bookedCar = booking.getCar();
+
+            if (bookedCar.getId().equals(car.getId()) && booking.getStatus() == BookingStatus.ACTIVE) {
                 return false;
             }
         }
         return true;
     }
 
-    public void deleteBooking(UUID id) {
-        boolean bookingDelete = carBookingDao.deleteBooking(id);
-        if (!bookingDelete) {
+    public void cancelBooking(UUID id) {
+        boolean bookingCancelled = carBookingDao.cancelBooking(id);
+        if (!bookingCancelled) {
             throw new IllegalArgumentException("That booking does not exist " + id);
         }
     }
@@ -114,7 +112,7 @@ public class CarBookingService {
 
         validateDates(startDate, endDate);
 
-        if (!isCarAvailable(carId)) {
+        if (!isKnownCarAvailable(matchingCar)) {
             throw new IllegalStateException("The car is already booked");
         }
 
