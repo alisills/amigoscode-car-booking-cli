@@ -128,8 +128,8 @@ public class Main {
     }
 
     private static void viewUserBookings(CarBookingService carBookingService) {
-        UUID parsedUserInputIdText = askUUID("What is your UUID?: ");
-        CarBooking[] userBookings = carBookingService.getBookingsForUser(parsedUserInputIdText);
+        UUID userId = askUUID("What is your UUID?: ");
+        CarBooking[] userBookings = carBookingService.getBookingsForUser(userId);
         printAll("The user has no bookings", userBookings);
     }
 
