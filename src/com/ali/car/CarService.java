@@ -14,7 +14,7 @@ public class CarService {
     }
 
     public Car getCarById(UUID id) {
-        Objects.requireNonNull(id, "carId");
+        Objects.requireNonNull(id, "Car ID is required.");
         Car matchingCar = carDao.findCarById(id);
         if (matchingCar == null) {
             throw new IllegalArgumentException("No car found with id " + id);

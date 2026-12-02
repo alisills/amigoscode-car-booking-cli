@@ -17,7 +17,7 @@ public class Car {
         this.id = id;
         Objects.requireNonNull(regNumber, "A register number is required.");
         this.regNumber = regNumber;
-        Objects.requireNonNull(rentalPricePerDay);
+        Objects.requireNonNull(rentalPricePerDay, "Rental price per day is required.");
         if (rentalPricePerDay.signum() <= 0) {
             throw new IllegalArgumentException("The rental price must be positive " + rentalPricePerDay);
         }

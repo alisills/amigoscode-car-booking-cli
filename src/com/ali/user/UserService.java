@@ -15,7 +15,7 @@ public class UserService {
     }
     
     public User getUserById(UUID id) {
-        Objects.requireNonNull(id, "userId");
+        Objects.requireNonNull(id, "User ID is required.");
         User matchingUser = userDao.findUserById(id);
         if (matchingUser == null) {
             throw new IllegalArgumentException("No user found with id " + id);

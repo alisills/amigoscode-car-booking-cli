@@ -8,9 +8,9 @@ public class User {
     private final String name;
     
     public User(UUID id, String name) {
-        Objects.requireNonNull(id);
+        Objects.requireNonNull(id, "User ID is required.");
         this.id = id;
-        Objects.requireNonNull(name);
+        Objects.requireNonNull(name, "User name is required.");
         this.name = name;
     }
 

@@ -74,8 +74,8 @@ public class CarBookingService {
     }
 
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
-        Objects.requireNonNull(startDate, "Pick up date");
-        Objects.requireNonNull(endDate, "Return date");
+        Objects.requireNonNull(startDate, "Pickup date is required");
+        Objects.requireNonNull(endDate, "Return date is required");
         if (startDate.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("Pickup date " + startDate + " is in the past.");
         }
