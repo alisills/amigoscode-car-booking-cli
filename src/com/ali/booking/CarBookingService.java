@@ -8,7 +8,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.Objects;
 import java.util.UUID;
 
 public class CarBookingService {
@@ -74,8 +73,12 @@ public class CarBookingService {
     }
 
     private static void validateDates(LocalDate startDate, LocalDate endDate) {
-        Objects.requireNonNull(startDate, "Pickup date is required");
-        Objects.requireNonNull(endDate, "Return date is required");
+        if (startDate == null) {
+            throw new IllegalArgumentException("Pickup date is required");
+        }
+        if (endDate == null) {
+            throw new IllegalArgumentException("Return date is required");
+        }
         if (startDate.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("Pickup date " + startDate + " is in the past.");
         }

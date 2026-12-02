@@ -42,7 +42,7 @@ public class CarBookingDao {
         for (int i = 0; i < bookingCount; i++) {
             if (bookings[i].getId().equals(id)) {
                 if (bookings[i].getStatus().equals(BookingStatus.CANCELLED)) {
-                    throw new IllegalArgumentException("Booking is already cancelled");
+                    return true;
                 }
                 bookings[i].setStatus(BookingStatus.CANCELLED);
                 return true;

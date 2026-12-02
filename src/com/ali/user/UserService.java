@@ -1,6 +1,5 @@
 package com.ali.user;
 
-import java.util.Objects;
 import java.util.UUID;
 
 public class UserService {
@@ -15,7 +14,9 @@ public class UserService {
     }
     
     public User getUserById(UUID id) {
-        Objects.requireNonNull(id, "User ID is required.");
+        if (id == null) {
+            throw new IllegalArgumentException("User ID is required.");
+        }
         User matchingUser = userDao.findUserById(id);
         if (matchingUser == null) {
             throw new IllegalArgumentException("No user found with id " + id);
