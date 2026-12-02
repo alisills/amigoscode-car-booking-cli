@@ -79,7 +79,7 @@ public class Main {
     }
 
     private static LocalDate askDate(String prompt) {
-        String line2 = ask(prompt);
+        String line2 = ask(prompt + "Input the date as YYYY-MM-DD. ex: 2026-12-01: ");
         try {
             return LocalDate.parse(line2);
         } catch (DateTimeParseException e) {
@@ -113,9 +113,8 @@ public class Main {
         viewAvailableCars(carBookingService);
         UUID carId = askUUID("Enter the car's ID ");
         carService.getCarById(carId);
-        LocalDate parsedPickupDate = askDate("When would you like to pick the car up? " +
-                "Input the date as YYYY-MM-DD. ex: 2026-12-01: ");
-        LocalDate parsedReturnDate = askDate("When do you plan on returning the car? " + "Input the date as YYYY-MM-DD. ex 2026-12-01");
+        LocalDate parsedPickupDate = askDate("When would you like to pick the car up? ");
+        LocalDate parsedReturnDate = askDate("When do you plan on returning the car? ");
         CarBooking bookingConfirm = carBookingService.bookCar(userId, carId, parsedPickupDate, parsedReturnDate);
         IO.println("Your confirmation is as follows: " + bookingConfirm);
         IO.println("Your booking ID: " + bookingConfirm.getId());
