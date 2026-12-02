@@ -34,19 +34,19 @@ public class CarBookingService {
     public Car[] getAvailableCars() {
         Car[] allCars = carService.getCars();
         CarBooking[] bookings = getBookings();
-        boolean slotPerCar[] = new boolean[allCars.length];
+        boolean availableByIndex[] = new boolean[allCars.length];
         int availableCount = 0;
         for (int i = 0; i < allCars.length; i++) {
             Car car = allCars[i];
-            slotPerCar[i] = isKnownCarAvailable(car, bookings);
-            if (slotPerCar[i]) {
+            availableByIndex[i] = isKnownCarAvailable(car, bookings);
+            if (availableByIndex[i]) {
                 availableCount++;
             }
         }
         Car[] availableCars = new Car[availableCount];
         int resultIndex = 0;
         for (int i = 0; i < allCars.length; i++) {
-            if (slotPerCar[i]) {
+            if (availableByIndex[i]) {
                 availableCars[resultIndex] = allCars[i];
                 resultIndex++;
             }
