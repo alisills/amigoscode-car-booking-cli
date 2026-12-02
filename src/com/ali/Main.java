@@ -4,12 +4,9 @@ import com.ali.booking.CarBooking;
 import com.ali.booking.CarBookingService;
 import com.ali.car.Car;
 import com.ali.car.CarService;
-import com.ali.user.User;
 import com.ali.user.UserService;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.Objects;
 import java.util.UUID;
 
 public class Main {

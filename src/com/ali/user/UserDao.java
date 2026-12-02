@@ -13,17 +13,15 @@ public class UserDao {
     }
     
     public User findUserById(UUID id) {
-        User matchingUser = null;
         if (id == null) {
             throw new IllegalArgumentException("User ID is required");
         }
         for (User user : users) {
             if (id.equals(user.getId())) {
-                matchingUser = user;
-                break;
+                return user;
             }
         }
-        return matchingUser;
+        return null;
     }
     
     public User[] getUsers() {

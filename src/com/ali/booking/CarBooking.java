@@ -60,7 +60,6 @@ public class CarBooking {
     }
 
     void setStatus(BookingStatus status) {
-        Objects.requireNonNull(status, "Status is required");
         this.status = status;
     }
 
