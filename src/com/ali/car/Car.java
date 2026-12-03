@@ -27,7 +27,6 @@ public class Car {
         this.isElectric = isElectric;
     }
     
-
     public UUID getId() {
         return id;
     }
