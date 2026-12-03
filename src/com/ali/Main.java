@@ -108,10 +108,10 @@ public class Main {
         UUID userId = askUUID("Enter the user's ID: ");
         userService.getUserById(userId);
         viewAvailableCars(carBookingService);
-        UUID carId = askUUID("Enter the car's ID ");
+        UUID carId = askUUID("Enter the car's ID: ");
         carService.getCarById(carId);
-        LocalDate parsedPickupDate = askDate("When would you like to pick the car up? ");
-        LocalDate parsedReturnDate = askDate("When do you plan on returning the car? ");
+        LocalDate parsedPickupDate = askDate("When would you like to pick the car up?: ");
+        LocalDate parsedReturnDate = askDate("When do you plan on returning the car?: ");
         CarBooking bookingConfirm = carBookingService.bookCar(userId, carId, parsedPickupDate, parsedReturnDate);
         IO.println("Your confirmation is as follows: " + bookingConfirm);
         IO.println("Your booking ID: " + bookingConfirm.getId());
