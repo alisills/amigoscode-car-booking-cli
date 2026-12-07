@@ -1,6 +1,5 @@
 package com.ali.booking;
 
-import java.util.Arrays;
 import java.util.UUID;
 
 public interface CarBookingDao {
