@@ -15,9 +15,9 @@ public class CarBookingService {
     private final CarService carService;
     private final UserService userService;
 
-    public CarBookingService(UserService userService) {
-        carBookingDao = new CarBookingDao();
-        carService = new CarService();
+    public CarBookingService(CarBookingDao carBookingDao, CarService carService, UserService userService) {
+        this.carBookingDao = carBookingDao;
+        this.carService = carService;
         this.userService = userService;
     }
 

@@ -3,7 +3,7 @@ package com.ali.booking;
 import java.util.Arrays;
 import java.util.UUID;
 
-public class CarBookingArrayDataAccessService {
+public class CarBookingArrayDataAccessService implements CarBookingDao{
     public void saveBooking(CarBooking singleBooking) {
         if (singleBooking == null) {
             throw new IllegalArgumentException ("Booking is required");

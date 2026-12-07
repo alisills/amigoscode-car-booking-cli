@@ -3,7 +3,7 @@ package com.ali.car;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public class CarArrayDataAccessService {
+public class CarArrayDataAccessService implements CarDao{
     private static final Car[] cars;
 
     static {

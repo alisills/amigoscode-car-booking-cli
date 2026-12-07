@@ -4,8 +4,8 @@ import java.util.UUID;
 
 public class CarService {
     private final CarDao carDao;
-    public CarService() {
-        carDao = new CarDao();
+    public CarService(CarDao carDao) {
+        this.carDao = carDao;
     }
 
     public Car[] getCars() {

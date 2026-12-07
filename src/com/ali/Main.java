@@ -1,8 +1,9 @@
 package com.ali;
 
-import com.ali.booking.CarBooking;
-import com.ali.booking.CarBookingService;
+import com.ali.booking.*;
 import com.ali.car.Car;
+import com.ali.car.CarArrayDataAccessService;
+import com.ali.car.CarDao;
 import com.ali.car.CarService;
 import com.ali.user.UserArrayDataAccessService;
 import com.ali.user.UserDao;
@@ -14,11 +15,15 @@ import java.util.UUID;
 public class Main {
     // Entry point
     static void main(String[] args) {
+        CarBookingDao carBookingDao = new CarBookingFileDataAccessService(" ");
         // Dependencies
-        CarService carService = new CarService();
+        CarDao carDao = new CarArrayDataAccessService();
+        CarService carService = new CarService(carDao);
+        
         UserDao userDao = new UserArrayDataAccessService();
         UserService userService = new UserService(userDao);
-        CarBookingService carBookingService = new CarBookingService(userService);
+        
+        CarBookingService carBookingService = new CarBookingService(carBookingDao, carService, userService);
 
         while (true) {
             IO.println("\n--- Main Menu --- \n");
