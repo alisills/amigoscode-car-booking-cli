@@ -4,6 +4,8 @@ import com.ali.booking.CarBooking;
 import com.ali.booking.CarBookingService;
 import com.ali.car.Car;
 import com.ali.car.CarService;
+import com.ali.user.UserArrayDataAccessService;
+import com.ali.user.UserDao;
 import com.ali.user.UserService;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -14,8 +16,9 @@ public class Main {
     static void main(String[] args) {
         // Dependencies
         CarService carService = new CarService();
-        UserService userService = new UserService();
-        CarBookingService carBookingService = new CarBookingService();
+        UserDao userDao = new UserArrayDataAccessService();
+        UserService userService = new UserService(userDao);
+        CarBookingService carBookingService = new CarBookingService(userService);
 
         while (true) {
             IO.println("\n--- Main Menu --- \n");

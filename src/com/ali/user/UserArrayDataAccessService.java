@@ -2,7 +2,7 @@ package com.ali.user;
 
 import java.util.UUID;
 
-public class UserArrayDataAccessService {
+public class UserArrayDataAccessService implements UserDao {
     private static final User[] users;
 
     static {

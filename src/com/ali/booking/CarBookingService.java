@@ -15,10 +15,10 @@ public class CarBookingService {
     private final CarService carService;
     private final UserService userService;
 
-    public CarBookingService() {
+    public CarBookingService(UserService userService) {
         carBookingDao = new CarBookingDao();
         carService = new CarService();
-        userService = new UserService();
+        this.userService = userService;
     }
 
     public CarBooking[] getBookings() {
