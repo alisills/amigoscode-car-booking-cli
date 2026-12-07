@@ -40,11 +40,17 @@ public class CarBooking {
         return car;
     }
 
-    public LocalDate getStartDate() { return startDate; }
+    public LocalDate getStartDate() {
+        return startDate; 
+    }
 
-    public LocalDate getEndDate() { return endDate; }
+    public LocalDate getEndDate() { 
+        return endDate; 
+    }
 
-    public BigDecimal getPrice() { return price; }
+    public BigDecimal getPrice() { 
+        return price; 
+    }
 
     public BookingStatus getStatus() {
         return status;
@@ -54,7 +60,9 @@ public class CarBooking {
         this.status = status;
     }
 
-    public LocalDateTime getBookedAt() { return bookedAt; }
+    public LocalDateTime getBookedAt() { 
+        return bookedAt; 
+    }
 
     @Override
     public String toString() {

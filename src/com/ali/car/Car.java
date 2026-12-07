@@ -31,13 +31,17 @@ public class Car {
         return id;
     }
 
-    public String getRegNumber() { return regNumber; }
+    public String getRegNumber() { 
+        return regNumber; 
+    }
 
     public BigDecimal getRentalPricePerDay() {
         return rentalPricePerDay;
     }
 
-    public Brand getBrand() { return brand; }
+    public Brand getBrand() { 
+        return brand; 
+    }
 
     public boolean isElectric() {
         return isElectric;
