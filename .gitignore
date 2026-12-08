@@ -4,6 +4,9 @@ out/
 !**/src/test/**/out/
 .kotlin
 .idea/
+/bookings.dat
+/cars.dat
+/users.dat
 
 ### Eclipse ###
 .apt_generated

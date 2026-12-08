@@ -4,6 +4,10 @@ import java.util.Arrays;
 import java.util.UUID;
 
 public class CarBookingArrayDataAccessService implements CarBookingDao{
+
+    private CarBooking[] bookings = new CarBooking[2];
+    private int bookingCount;
+    
     public void saveBooking(CarBooking singleBooking) {
         if (singleBooking == null) {
             throw new IllegalArgumentException ("Booking is required");
@@ -17,34 +21,26 @@ public class CarBookingArrayDataAccessService implements CarBookingDao{
     public CarBooking[] getBookings() {
         return Arrays.copyOf(bookings, bookingCount);
     }
-    public CarBooking[] getBookingsByUserId(UUID id) {
-        int matchCount = 0;
-        for (int i = 0; i < bookingCount; i++) {
-            if (bookings[i].getUser().getId().equals(id)) {
-                matchCount++;
-            }
-        }
-        CarBooking[] matchingBookings = new CarBooking[matchCount];
-        int resultIndex = 0;
-        for (int i = 0; i < bookingCount; i++) {
-            if (bookings[i].getUser().getId().equals(id)) {
-                matchingBookings[resultIndex] = bookings[i];
-                resultIndex++;
-            }
-        }
-        return matchingBookings;
-    }
 
-    public boolean cancelBooking(UUID id) {
+    public CarBooking findBookingById(UUID id) {
         for (int i = 0; i < bookingCount; i++) {
             if (bookings[i].getId().equals(id)) {
-                if (bookings[i].getStatus().equals(BookingStatus.CANCELLED)) {
-                    return true;
-                }
-                bookings[i].setStatus(BookingStatus.CANCELLED);
-                return true;
+                return bookings[i];
             }
         }
-        return false;
+        return null;
+    }
+
+    public void deleteBooking(UUID id) {
+        for (int i = 0; i < bookingCount; i++) {
+            if (bookings[i].getId().equals(id)) {
+                for (int j = i + 1; j < bookingCount; j++) {
+                    bookings[j - 1] = bookings[j];
+                }
+                bookingCount--;
+                bookings[bookingCount] = null;
+                return;
+            }
+        }
     }
 }

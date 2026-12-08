@@ -1,13 +1,8 @@
 package com.ali;
 
 import com.ali.booking.*;
-import com.ali.car.Car;
-import com.ali.car.CarArrayDataAccessService;
-import com.ali.car.CarDao;
-import com.ali.car.CarService;
-import com.ali.user.UserArrayDataAccessService;
-import com.ali.user.UserDao;
-import com.ali.user.UserService;
+import com.ali.car.*;
+import com.ali.user.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.UUID;
@@ -15,14 +10,16 @@ import java.util.UUID;
 public class Main {
     // Entry point
     static void main(String[] args) {
-        CarBookingDao carBookingDao = new CarBookingFileDataAccessService(" ");
+        CarBookingDao carBookingDao = new CarBookingFileDataAccessService("bookings.dat");
+        
+        Car[] seedCars = new CarArrayDataAccessService().getCars();
+        CarDao carDao = new CarFileDataAccessService("cars.dat", seedCars);
+        
+        User[] seedUsers = new UserArrayDataAccessService().getUsers();
+        UserDao userDao = new UserFileDataAccessService("users.dat", seedUsers);
         // Dependencies
-        CarDao carDao = new CarArrayDataAccessService();
         CarService carService = new CarService(carDao);
-        
-        UserDao userDao = new UserArrayDataAccessService();
         UserService userService = new UserService(userDao);
-        
         CarBookingService carBookingService = new CarBookingService(carBookingDao, carService, userService);
 
         while (true) {
@@ -47,7 +44,7 @@ public class Main {
                         bookCar(userService, carService, carBookingService);
                         break;
                     case "2":
-                        cancelBooking(carBookingService);
+                        deleteBooking(carBookingService);
                         break;
                     case "3":
                         viewUserBookings(carBookingService);
@@ -125,8 +122,8 @@ public class Main {
         IO.println("Your booking ID: " + bookingConfirm.getId());
     }
 
-    private static void cancelBooking(CarBookingService carBookingService) {
-        UUID bookingId = askUUID("What is the UUID for the booking that you would like to delete? ");
+    private static void deleteBooking(CarBookingService carBookingService) {
+        UUID bookingId = askUUID("What is the UUID for the booking that you would like to cancel? ");
         carBookingService.cancelBooking(bookingId);
         IO.println("Booking cancelled");
     }
