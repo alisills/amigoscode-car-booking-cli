@@ -49,16 +49,6 @@ public class CarBookingFileDataAccessService implements CarBookingDao {
         }
     }
 
-    @Override
-    public CarBooking findBookingById(UUID bookingId) {
-        for (CarBooking carBooking : getBookings()) {
-            if (carBooking.getId().equals(bookingId)) {
-                return carBooking;
-            }
-        }
-        return null;
-    }
-
     public CarBooking[] getBookings() {
         if (Files.notExists(Path.of(filePath))) {
             return new CarBooking[0];
@@ -72,4 +62,15 @@ public class CarBookingFileDataAccessService implements CarBookingDao {
             throw new IllegalStateException("Could not load a class required to read saved bookings", e);
         }
     }
+    
+    @Override
+    public CarBooking findBookingById(UUID bookingId) {
+        for (CarBooking carBooking : getBookings()) {
+            if (carBooking.getId().equals(bookingId)) {
+                return carBooking;
+            }
+        }
+        return null;
+    }
+    
 }

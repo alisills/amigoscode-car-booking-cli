@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public class CarBookingArrayDataAccessService implements CarBookingDao{
 
-    private CarBooking[] bookings;
+    private CarBooking[] bookings = new CarBooking[2];
     private int bookingCount;
     
     public void saveBooking(CarBooking singleBooking) {

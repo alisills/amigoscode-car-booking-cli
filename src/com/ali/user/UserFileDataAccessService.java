@@ -1,7 +1,5 @@
 package com.ali.user;
 
-import com.ali.car.Car;
-
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -11,18 +9,18 @@ public class UserFileDataAccessService implements UserDao {
     
     private final String filePath;
 
+    public UserFileDataAccessService(String filePath, User[] seedUsers) {
+        this.filePath = filePath;
+        if (Files.notExists(Path.of(filePath))) {
+            writeUsers(seedUsers);
+        }
+    }
+    
     private void writeUsers(User[] bookings) {
         try (ObjectOutputStream output = new ObjectOutputStream(new FileOutputStream(filePath))) {
             output.writeObject(bookings);
         } catch (IOException e) {
             throw new UncheckedIOException("Could not write bookings", e);
-        }
-    }
-    
-    public UserFileDataAccessService(String filePath, User[] seedUsers) {
-        this.filePath = filePath;
-        if (Files.notExists(Path.of(filePath))) {
-            writeUsers(seedUsers);
         }
     }
 
