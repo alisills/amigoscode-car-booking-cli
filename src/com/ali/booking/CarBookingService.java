@@ -27,7 +27,23 @@ public class CarBookingService {
 
     public CarBooking[] getBookingsForUser(UUID id) {
         userService.getUserById(id);
-        return carBookingDao.getBookingsByUserId(id);
+        CarBooking[] bookings = carBookingDao.getBookings();
+            int matchCount = 0;
+            for (int i = 0; i < bookings.length; i++) {
+                if (bookings[i].getUser().getId().equals(id)) {
+                    matchCount++;
+                }
+            }
+            
+            CarBooking[] matchingBookings = new CarBooking[matchCount];
+            int resultIndex = 0;
+            for (int i = 0; i < bookings.length; i++) {
+                if (bookings[i].getUser().getId().equals(id)) {
+                    matchingBookings[resultIndex] = bookings[i];
+                    resultIndex++;
+                }
+            }
+            return matchingBookings;
     }
 
     public Car[] getAvailableCars() {
@@ -42,6 +58,7 @@ public class CarBookingService {
                 availableCount++;
             }
         }
+        
         Car[] availableCars = new Car[availableCount];
         int resultIndex = 0;
         for (int i = 0; i < allCars.length; i++) {
@@ -61,6 +78,7 @@ public class CarBookingService {
                 electricCount++;
             }
         }
+        
         Car[] electricCars = new Car[electricCount];
         int resultIndex = 0;
         for (Car car : availableCars) {
@@ -98,10 +116,10 @@ public class CarBookingService {
     }
 
     public void cancelBooking(UUID id) {
-        boolean bookingCancelled = carBookingDao.cancelBooking(id);
-        if (!bookingCancelled) {
-            throw new IllegalArgumentException("That booking does not exist " + id);
+        if (carBookingDao.findBookingById(id) == null) {
+            throw new IllegalArgumentException("That booking does not exist " + id); 
         }
+        carBookingDao.deleteBooking(id);
     }
 
     public CarBooking bookCar(UUID userId, UUID carId, LocalDate startDate, LocalDate endDate) {

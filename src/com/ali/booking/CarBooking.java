@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public class CarBooking {
+public class CarBooking implements java.io.Serializable {
     private final UUID id;
     private final User user;
     private final Car car;

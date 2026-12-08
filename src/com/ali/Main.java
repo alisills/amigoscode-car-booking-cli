@@ -15,7 +15,7 @@ import java.util.UUID;
 public class Main {
     // Entry point
     static void main(String[] args) {
-        CarBookingDao carBookingDao = new CarBookingFileDataAccessService(" ");
+        CarBookingDao carBookingDao = new CarBookingFileDataAccessService("bookings.dat");
         // Dependencies
         CarDao carDao = new CarArrayDataAccessService();
         CarService carService = new CarService(carDao);
@@ -47,7 +47,7 @@ public class Main {
                         bookCar(userService, carService, carBookingService);
                         break;
                     case "2":
-                        cancelBooking(carBookingService);
+                        deleteBooking(carBookingService);
                         break;
                     case "3":
                         viewUserBookings(carBookingService);
@@ -125,8 +125,8 @@ public class Main {
         IO.println("Your booking ID: " + bookingConfirm.getId());
     }
 
-    private static void cancelBooking(CarBookingService carBookingService) {
-        UUID bookingId = askUUID("What is the UUID for the booking that you would like to delete? ");
+    private static void deleteBooking(CarBookingService carBookingService) {
+        UUID bookingId = askUUID("What is the UUID for the booking that you would like to cancel? ");
         carBookingService.cancelBooking(bookingId);
         IO.println("Booking cancelled");
     }
